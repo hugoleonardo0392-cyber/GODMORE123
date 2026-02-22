@@ -1,0 +1,124 @@
+-- BRANROT GOD MORE - SCRIPT BONITO 🇧🇷
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local player = Players.LocalPlayer
+
+-- CONFIG
+local KEY_CORRETA = "GODMORE123"
+
+-- GUI
+local gui = Instance.new("ScreenGui", player.PlayerGui)
+gui.Name = "GodMoreGUI"
+gui.ResetOnSpawn = false
+
+-- FRAME PRINCIPAL
+local frame = Instance.new("Frame", gui)
+frame.Size = UDim2.new(0,280,0,190)
+frame.Position = UDim2.new(0.3,0,0.3,0)
+frame.BackgroundColor3 = Color3.fromRGB(20,20,20)
+frame.Visible = true
+frame.Active = true
+frame.Draggable = true
+
+-- CANTOS ARREDONDADOS
+local corner = Instance.new("UICorner", frame)
+corner.CornerRadius = UDim.new(0,15)
+
+-- TÍTULO
+local title = Instance.new("TextLabel", frame)
+title.Size = UDim2.new(1,0,0,40)
+title.Text = "🇧🇷 BRANROT GOD MORE"
+title.BackgroundTransparency = 1
+title.TextColor3 = Color3.fromRGB(0,255,120)
+title.Font = Enum.Font.GothamBold
+title.TextSize = 18
+
+-- INPUT KEY
+local keyBox = Instance.new("TextBox", frame)
+keyBox.Size = UDim2.new(0.9,0,0,35)
+keyBox.Position = UDim2.new(0.05,0,0.35,0)
+keyBox.PlaceholderText = "Digite a Key"
+keyBox.Text = ""
+keyBox.BackgroundColor3 = Color3.fromRGB(35,35,35)
+keyBox.TextColor3 = Color3.new(1,1,1)
+keyBox.Font = Enum.Font.Gotham
+keyBox.TextSize = 14
+
+local keyCorner = Instance.new("UICorner", keyBox)
+keyCorner.CornerRadius = UDim.new(0,10)
+
+-- BOTÃO GOD
+local godBtn = Instance.new("TextButton", frame)
+godBtn.Size = UDim2.new(0.9,0,0,40)
+godBtn.Position = UDim2.new(0.05,0,0.6,0)
+godBtn.Text = "✨ ATIVAR GOD MODE"
+godBtn.BackgroundColor3 = Color3.fromRGB(0,170,80)
+godBtn.TextColor3 = Color3.new(1,1,1)
+godBtn.Font = Enum.Font.GothamBold
+godBtn.TextSize = 15
+
+local godCorner = Instance.new("UICorner", godBtn)
+godCorner.CornerRadius = UDim.new(0,12)
+
+-- BOTÃO FECHAR
+local closeBtn = Instance.new("TextButton", frame)
+closeBtn.Size = UDim2.new(0,35,0,35)
+closeBtn.Position = UDim2.new(1,-40,0,5)
+closeBtn.Text = "X"
+closeBtn.BackgroundColor3 = Color3.fromRGB(180,0,0)
+closeBtn.TextColor3 = Color3.new(1,1,1)
+closeBtn.Font = Enum.Font.GothamBold
+closeBtn.TextSize = 14
+
+local closeCorner = Instance.new("UICorner", closeBtn)
+closeCorner.CornerRadius = UDim.new(1,0)
+
+-- BOLA 🇧🇷
+local bola = Instance.new("ImageButton", gui)
+bola.Size = UDim2.new(0,60,0,60)
+bola.Position = UDim2.new(0.05,0,0.5,0)
+bola.Image = "rbxassetid://13742407012" -- IMAGEM DA BANDEIRA DO BRASIL
+bola.Visible = false
+bola.Active = true
+bola.Draggable = true
+bola.BackgroundTransparency = 1
+
+local bolaCorner = Instance.new("UICorner", bola)
+bolaCorner.CornerRadius = UDim.new(1,0)
+
+-- GOD MODE
+local godAtivo = false
+local conexao
+
+local function ativarGod()
+    if godAtivo then return end
+    godAtivo = true
+    conexao = RunService.RenderStepped:Connect(function()
+        if player.Character and player.Character:FindFirstChild("HumanoidRootPart") then
+            player.Character.HumanoidRootPart.Velocity = Vector3.new(0,60,0)
+        end
+    end)
+end
+
+-- BOTÃO ATIVAR
+godBtn.MouseButton1Click:Connect(function()
+    if keyBox.Text == KEY_CORRETA then
+        ativarGod()
+        frame.Visible = false
+        bola.Visible = true
+    else
+        keyBox.Text = "KEY ERRADA"
+    end
+end)
+
+-- FECHAR
+closeBtn.MouseButton1Click:Connect(function()
+    frame.Visible = false
+    bola.Visible = true
+end)
+
+-- BOLA ABRIR
+bola.MouseButton1Click:Connect(function()
+    frame.Visible = true
+    bola.Visible = false
+end)
